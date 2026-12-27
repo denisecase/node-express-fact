@@ -1,10 +1,41 @@
-body,
-.sticky-footer-wrapper {
-  min-height: 100vh;
+/* ============================================================
+   public/index.css
+   ============================================================ */
+
+/* === Page Layout === */
+
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
 }
 
-article {
-  background-color: aliceblue;
-  padding: 1em;
-  margin: 1em;
+body {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* === Headings === */
+
+h1,
+h2 {
+  line-height: 1.2;
+}
+
+/* === JSON Example === */
+
+pre {
+  padding: 1rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+}
+
+/* === Footer === */
+
+footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid currentColor;
 }

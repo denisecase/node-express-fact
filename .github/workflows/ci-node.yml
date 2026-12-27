@@ -1,0 +1,85 @@
+# ============================================================
+# .github/workflows/ci-node.yml
+# ============================================================
+# Updated: 2026-12-27
+#
+# Validate the application across Windows, macOS, and Linux
+# using supported Node.js LTS versions.
+#
+# OBS: Dependencies are installed from package-lock.json.
+# OBS: No additional development dependencies are required.
+
+# ============================================================
+# === ACTIONS TAB NAME FOR THIS WORKFLOW ===
+# ============================================================
+
+name: CI Node.js
+
+# ============================================================
+# === TRIGGER ON ===
+# ============================================================
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# ============================================================
+# === PERMISSIONS ===
+# ============================================================
+
+permissions:
+  contents: read
+
+# ============================================================
+# === JOBS ===
+# ============================================================
+
+jobs:
+
+  # ============================================================
+  # === JOB: CROSS-PLATFORM NODE.JS CHECKS ===
+  # ============================================================
+
+  test:
+    name: Node.js ${{ matrix.node-version }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+
+    strategy:
+      # Complete all platform checks even if one fails.
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node-version: [24, 26]
+
+    steps:
+
+      # ============================================================
+      # === STEPS: ASSEMBLE ===
+      # ============================================================
+
+      - name: A1) Checkout repository code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: A2) Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      # ============================================================
+      # === STEPS: VALIDATE ===
+      # ============================================================
+
+      - name: B1) Install dependencies
+        run: npm ci
+
+      - name: B2) Run automated tests
+        run: npm test
+
+      - name: B3) Audit dependencies
+        # Fail on high or critical severity vulnerabilities.
+        run: npm audit --audit-level=high

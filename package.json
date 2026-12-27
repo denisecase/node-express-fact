@@ -1,7 +1,7 @@
 {
   "name": "node-express-fact",
   "description": "Get JSON with a simple web fact",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": "Denise Case",
   "bugs": {
     "url": "https://github.com/denisecase/node-express-fact/issues"
@@ -14,14 +14,10 @@
     "Connor Beshears <connorbeshears@gmail.com> (https://github.com/connorbeshears)"
   ],
   "dependencies": {
-    "config": "3.3.2",
-    "express": "latest",
-    "helmet": "5.0.1"
+    "express": "^5.3.0",
+    "helmet": "^9.0.0"
   },
-  "devDependencies": {
-    "nodemon": "latest"
-  },
-  "homepage": "https://node-express-fact-563.herokuapp.com/",
+  "homepage": "https://github.com/denisecase/node-express-fact",
   "keywords": [
     "Express.js",
     "JavaScript",
@@ -36,8 +32,11 @@
     "url": "https://github.com/denisecase/node-express-fact"
   },
   "scripts": {
-    "dev": "nodemon app.js",
+    "dev": "node --watch app.js",
     "start": "node app.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }
