@@ -22,6 +22,8 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 - Automated dependency audits, link checks, and SBOM generation.
 - Contributor documentation.
 - Shared repository infrastructure from PUP Pack.
+- Free public API deployment on Render.
+- Documented cloud deployment procedure.
 
 ### Changed
 
@@ -77,6 +79,38 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 Follow these steps when preparing a release.
 Replace X.Y.Z with the release version.
+
+### Task 0. Deploy to Render (One-Time Setup)
+
+Create a free Web Service at [Render](https://render.com/)
+and connect the GitHub repository.
+
+Configure the service:
+
+| Setting       | Value       |
+| ------------- | ----------- |
+| Language      | Node        |
+| Branch        | main        |
+| Build Command | `npm ci`    |
+| Start Command | `npm start` |
+| Instance Type | Free        |
+
+Configure environment variables:
+
+| Key          | Value        |
+| ------------ | ------------ |
+| HOST         | `0.0.0.0`    |
+| NODE_ENV     | `production` |
+| NODE_VERSION | `26.x`       |
+
+Render supplies the PORT environment variable.
+
+Do not add a payment method if using only free hosting.
+
+Free services may sleep when inactive.
+Allow time for the service to restart when accessing the application.
+
+See [Deploy a Node Express App on Render](https://render.com/docs/deploy-node-express-app).
 
 ### Task 1. Update Release Metadata
 

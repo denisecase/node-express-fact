@@ -1,5 +1,6 @@
 # node-express-fact
 
+[![Live API](https://img.shields.io/badge/Live_API-Render-46E3B7?logo=render&logoColor=black)](https://node-express-fact.onrender.com/)
 [![Node.js](https://img.shields.io/badge/Node.js-24%2B-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![Express](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)](https://expressjs.com/)
@@ -15,6 +16,13 @@
 
 A collaborative project by web application developers
 at Northwest Missouri State University.
+
+## Links
+
+- [Live API](https://node-express-fact.onrender.com/)
+- [Source](https://github.com/denisecase/node-express-fact)
+
+The free hosted service may take a minute to wake up after inactivity.
 
 ## About
 
