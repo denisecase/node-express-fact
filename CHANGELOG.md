@@ -172,4 +172,9 @@ git tag -d vX.Y.Z
 git push origin :refs/tags/vX.Y.Z
 ```
 
+## Links
+
+[Unreleased]: https://github.com/denisecase/node-express-fact/compare/v2.0.0...main
+[2.0.0]: https://github.com/denisecase/node-express-fact/compare/v2.0.0...v2.0.0
+
 <!-- markdownlint-enable MD024 -->
